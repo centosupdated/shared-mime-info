@@ -1,7 +1,7 @@
 Summary: Shared MIME information database
 Name: shared-mime-info
 Version: 1.8
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv2+
 Group: System Environment/Base
 URL: http://freedesktop.org/Software/shared-mime-info
@@ -18,7 +18,15 @@ Source3: file-roller-defaults.list
 Source4: eog-defaults.list
 
 # Work-around for https://bugs.freedesktop.org/show_bug.cgi?id=40354
-Patch0: 0001-Remove-sub-classing-from-OO.o-mime-types.patch
+Patch0001: 0001-Remove-sub-classing-from-OO.o-mime-types.patch
+
+# from upstream
+Patch1001: 0001-Add-font-top-level-type.patch
+Patch1002: 0002-font-ttf-Use-IANA-registered-type.patch
+Patch1003: 0003-font-otf-Use-IANA-registered-type.patch
+Patch1004: 0004-font-woff-Use-new-IANA-registered-type.patch
+Patch1005: 0005-font-collection-New-type-associate-.ttc-with-it.patch
+Patch1006: 0006-font-woff2-New-type.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:  libxml2-devel
@@ -42,7 +50,7 @@ a file. This is generally done by examining the file's name or contents,
 and looking up the correct MIME type in a database.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 %configure --disable-silent-rules --disable-update-mimedb
@@ -96,6 +104,10 @@ rm -rf $RPM_BUILD_ROOT%{_datadir}/locale/*
 %{_mandir}/man*/*
 
 %changelog
+* Tue Aug 13 2019 Ray Strode <rstrode@redhat.com> - 1.8-5
+- support new toplevel font types
+  Resolves: #1678448
+
 * Wed Sep 20 2017 Bastien Nocera <bnocera@redhat.com> - 1.8-4
 + shared-mime-info-1.8-4
 - Fix CSV files being associated with LibreOffice Math instead
