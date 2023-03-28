@@ -1,7 +1,7 @@
 Summary: Shared MIME information database
 Name: shared-mime-info
 Version: 2.1
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv2+
 URL: http://freedesktop.org/Software/shared-mime-info
 Source0: https://gitlab.freedesktop.org/xdg/shared-mime-info/uploads/0ee50652091363ab0d17e335e5e74fbe/shared-mime-info-2.1.tar.xz
@@ -14,6 +14,10 @@ Source6: https://gitlab.freedesktop.org/xdg/xdgmime/-/archive/%{xdgmime_commit}/
 
 # Work-around for https://bugs.freedesktop.org/show_bug.cgi?id=40354
 Patch0: 0001-Remove-sub-classing-from-OO.o-mime-types.patch
+# Fix build with meson 0.60+
+Patch1: 0001-freedesktop_generate.sh-Don-t-hardcode-ninja.patch
+Patch2: 0002-meson-make-xmlto-optional-build-spec-only-if-found.patch
+Patch3: 0003-migrate-from-custom-itstool-to-builtin-msgfmt-for-cr.patch
 
 BuildRequires:  gcc
 BuildRequires:  libxml2-devel
@@ -93,6 +97,10 @@ update-mime-database -n %{_datadir}/mime &> /dev/null ||:
 %{_datadir}/gettext/its/shared-mime-info.loc
 
 %changelog
+* Mon Nov 07 2022 Tomas Popela <tpopela@redhat.com> - 2.1-5
+- Fix build with a newer Meson (that we might rebase to)
+- Resolves: rhbz#2140541
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 2.1-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
